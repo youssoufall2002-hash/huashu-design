@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GATE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #100905;
+    --fg: #F6EEE2;
+    --muted: #B6A695;
+    --accent: #FF6A1A;
+    --gold: #FFC93C;
+    --ember: #D6301C;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Manrope', system-ui, sans-serif;
+    position: relative;
+  }
+  .display {
+    font-family: 'Anton', 'Manrope', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  /* grana generata via filtro SVG, non un'immagine */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+  }
+
+  .wrap { max-width: 480px; margin: 0 auto; padding: 24px 18px 40px; position: relative; }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; padding-top: 12px; padding-bottom: 30px; }
+
+  .logo-badge {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: #000;
+    border: 2px solid var(--fg);
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 0;
+    right: 6px;
+    transform: rotate(9deg);
+    animation: badge-breathe 5s ease-in-out infinite;
+  }
+  .logo-badge span {
+    font-family: 'Anton', sans-serif;
+    font-size: 19px;
+    color: #fff;
+    transform: rotate(-11deg);
+  }
+  @keyframes badge-breathe {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,106,26,0); }
+    50% { box-shadow: 0 0 22px 4px rgba(255,106,26,0.35); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logo-badge { animation: none; }
+  }
+
+  .event-name {
+    font-size: clamp(2.6rem, 13vw, 3.6rem);
+    line-height: 0.92;
+    margin: 68px 0 0;
+    max-width: 78%;
+  }
+  .event-name .line1 { display: block; transform: rotate(-2deg); color: var(--fg); }
+  .event-name .line2 {
+    display: inline-block;
+    transform: rotate(1.5deg);
+    color: var(--bg);
+    background: var(--accent);
+    padding: 2px 10px;
+    margin-top: 6px;
+  }
+  /* se l'edizione è vuota, non lasciare un badge vuoto sospeso */
+  .event-name .line2:empty { display: none; }
+
+  .stamp-tagline {
+    display: inline-block;
+    margin-top: 22px;
+    font-family: 'Anton', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    padding: 6px 12px;
+    transform: rotate(-3deg);
+  }
+
+  .meta {
+    margin-top: 18px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .meta strong { color: var(--fg); }
+
+  /* divisore a bordo strappato */
+  .torn-divider {
+    height: 22px;
+    margin: 8px 0 26px;
+    background: var(--fg);
+    clip-path: polygon(
+      0% 30%, 4% 0%, 9% 40%, 14% 5%, 19% 35%, 24% 0%, 29% 45%, 34% 10%,
+      39% 30%, 44% 0%, 49% 40%, 54% 5%, 59% 35%, 64% 0%, 69% 45%, 74% 10%,
+      79% 30%, 84% 0%, 89% 40%, 94% 5%, 100% 30%, 100% 100%, 0% 100%
+    );
+    opacity: 0.9;
+  }
+
+  /* ---------- LINEUP sticker cluster ---------- */
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin: 0 0 18px;
+  }
+  .sticker-cluster {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 8px;
+    padding: 0;
+  }
+  .sticker {
+    border: 2px solid var(--fg);
+    padding: 10px 14px;
+    background: rgba(246,238,226,0.03);
+  }
+  .sticker.headliner {
+    transform: rotate(-2.5deg);
+    border-color: var(--accent);
+    background: rgba(255,106,26,0.1);
+    flex-basis: 100%;
+  }
+  .sticker.headliner .name { font-family: 'Anton', sans-serif; font-size: 1.7rem; color: var(--accent); }
+  .sticker:nth-of-type(odd) { transform: rotate(1.5deg); }
+  .sticker:nth-of-type(even) { transform: rotate(-1deg); }
+  .sticker.headliner { transform: rotate(-2.5deg); }
+  .sticker .name { font-family: 'Anton', sans-serif; font-size: 1.05rem; margin: 0; }
+  .sticker .role {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .sticker.headliner .role { color: var(--gold); }
+
+  .genre-tape {
+    margin-top: 18px;
+    display: inline-block;
+    font-family: 'Anton', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: #1a0d05;
+    padding: 5px 12px;
+    transform: rotate(1deg);
+  }
+
+  /* ---------- FORM ---------- */
+  .form-block { margin-top: 36px; }
+  .field { margin-bottom: 17px; }
+  label {
+    display: block;
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 800;
+  }
+  input[type="text"], input[type="email"] {
+    width: 100%;
+    background: transparent;
+    border: 2px solid var(--fg);
+    color: var(--fg);
+    padding: 12px 11px;
+    font-size: 1rem;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input::placeholder { color: #6f6157; }
+
+  .gender-toggle { display: flex; gap: 10px; }
+  .gender-toggle input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .gender-toggle label.pill {
+    flex: 1;
+    text-align: center;
+    border: 2px solid var(--fg);
+    padding: 11px 8px;
+    cursor: pointer;
+    font-weight: 800;
+  }
+  .gender-toggle input[type="radio"]:checked + label.pill {
+    background: var(--ember);
+    border-color: var(--ember);
+    color: var(--fg);
+  }
+  .gender-toggle input[type="radio"]:focus-visible + label.pill {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .error-msg { color: #FF9B85; font-size: 0.78rem; margin-top: 6px; display: none; font-weight: 700; }
+  .field.invalid .error-msg { display: block; }
+  .field.invalid input { border-color: #FF5D3D; }
+
+  .cta-wrap { display: flex; justify-content: center; margin-top: 22px; }
+  .cta {
+    width: 168px;
+    height: 168px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #1a0d05;
+    border: 3px solid var(--fg);
+    font-family: 'Anton', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    cursor: pointer;
+    transform: rotate(-4deg);
+    transition: transform .15s ease;
+  }
+  .cta:hover, .cta:focus-visible { transform: rotate(0deg) scale(1.03); }
+
+  .confirm-panel {
+    display: none;
+    text-align: center;
+    padding: 22px 16px;
+    margin-top: 22px;
+    border: 2px dashed var(--gold);
+  }
+  .confirm-panel.visible { display: block; }
+  .confirm-panel .display { font-size: 1.2rem; color: var(--gold); margin-bottom: 6px; }
+  form.hidden { display: none; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    padding-top: 34px;
+    font-family: 'Anton', sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<svg class="grain" aria-hidden="true">
+  <filter id="grain-filter">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence>
+    <feColorMatrix type="saturate" values="0"></feColorMatrix>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#grain-filter)"></rect>
+</svg>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="logo-badge"><span id="brand-badge"></span></div>
+    <h1 class="event-name display">
+      <span class="line1" id="event-name"></span>
+      <span class="line2" id="event-edition"></span>
+    </h1>
+    <span class="stamp-tagline" id="event-tagline"></span>
+    <p class="meta">
+      <strong id="event-date"></strong> · <span id="event-doors"></span><br>
+      <span id="event-venue"></span> — <span id="event-address"></span>
+    </p>
+  </section>
+
+  <div class="torn-divider" aria-hidden="true"></div>
+
+  <section class="lineup" aria-labelledby="lineup-label">
+    <p class="section-label display" id="lineup-label">Lineup</p>
+    <ul class="sticker-cluster" id="lineup-list"></ul>
+    <span class="genre-tape" id="event-genre"></span>
+  </section>
+
+  <div class="torn-divider" aria-hidden="true"></div>
+
+  <section class="form-block" aria-labelledby="form-label">
+    <p class="section-label display" id="form-label">Entra in lista</p>
+
+    <form id="reserve-form" novalidate>
+      <div class="field" data-field="name">
+        <label for="full-name">Nome e Cognome</label>
+        <input type="text" id="full-name" name="fullName" placeholder="Il tuo nome" autocomplete="name" required>
+        <p class="error-msg">Inserisci nome e cognome.</p>
+      </div>
+
+      <div class="field" data-field="email">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="tuonome@email.com" autocomplete="email" required>
+        <p class="error-msg">Inserisci un'email valida.</p>
+      </div>
+
+      <div class="field" data-field="gender">
+        <label id="gender-label">Genere</label>
+        <div class="gender-toggle" role="radiogroup" aria-labelledby="gender-label">
+          <input type="radio" id="gender-donna" name="gender" value="donna">
+          <label class="pill" for="gender-donna">Donna</label>
+          <input type="radio" id="gender-uomo" name="gender" value="uomo">
+          <label class="pill" for="gender-uomo">Uomo</label>
+        </div>
+        <p class="error-msg">Seleziona un'opzione.</p>
+      </div>
+
+      <div class="cta-wrap">
+        <button type="submit" class="cta">Entra<br>in lista</button>
+      </div>
+    </form>
+
+    <div class="confirm-panel" id="confirm-panel" role="status" aria-live="polite">
+      <p class="display">Sei in lista 🔥</p>
+      <p id="confirm-detail"></p>
+    </div>
+  </section>
+
+  <footer id="brand-footer"></footer>
+</div>
+
+<script>
+  // ============================================================================
+  // CONFIGURAZIONE EVENTO — modifica SOLO questo blocco per lanciare una nuova
+  // serata. Tutto il resto della pagina (hero, lineup, conferma, footer) si
+  // aggiorna da solo leggendo questi valori.
+  // ============================================================================
+  const EVENT = {
+    brand: 'GATE',
+    name: 'Piano People',
+    edition: 'Xtraordinary Edition', // lascia '' se l'evento non ha una sotto-edizione
+    tagline: 'Parma. Are you ready?',
+    date: 'Sabato 22 Agosto',
+    doors: 'apertura porte 23:00',
+    venue: 'Mirage Lounge Club',
+    address: 'Via Giuseppe Meazza 33, Parma',
+    genre: 'Amapiano / Afrobeats',
+    // Aggiungi/rimuovi righe per cambiare il lineup. tier: 'headliner' o 'support'
+    // (il primo 'headliner' della lista prende la resa grafica più grande).
+    lineup: [
+      { name: 'Xtraordinary', role: "Headliner · dall'Olanda", tier: 'headliner' },
+      { name: 'The Hood Big Boy', role: 'Voice', tier: 'support' },
+      { name: 'DJ Gass', role: 'Resident', tier: 'support' },
+      { name: 'Deejvado', role: 'Resident', tier: 'support' },
+    ],
+  };
+  // ============================================================================
+
+  document.title = EVENT.brand + ' — ' + EVENT.name;
+  document.getElementById('brand-badge').textContent = EVENT.brand;
+  document.getElementById('brand-footer').textContent = EVENT.brand;
+  document.getElementById('event-name').textContent = EVENT.name;
+  document.getElementById('event-edition').textContent = EVENT.edition;
+  document.getElementById('event-tagline').textContent = EVENT.tagline;
+  document.getElementById('event-date').textContent = EVENT.date;
+  document.getElementById('event-doors').textContent = EVENT.doors;
+  document.getElementById('event-venue').textContent = EVENT.venue;
+  document.getElementById('event-address').textContent = EVENT.address;
+  document.getElementById('event-genre').textContent = EVENT.genre;
+  document.getElementById('confirm-detail').textContent =
+    'Ti aspettiamo ' + EVENT.date.toLowerCase() + ' al ' + EVENT.venue + '.';
+
+  const lineupList = document.getElementById('lineup-list');
+  EVENT.lineup.forEach(function (artist) {
+    const li = document.createElement('li');
+    li.className = 'sticker' + (artist.tier === 'headliner' ? ' headliner' : '');
+    const name = document.createElement('p');
+    name.className = 'name';
+    name.textContent = artist.name;
+    const role = document.createElement('span');
+    role.className = 'role';
+    role.textContent = artist.role;
+    li.appendChild(name);
+    li.appendChild(role);
+    lineupList.appendChild(li);
+  });
+
+  // ============================================================================
+  // FORM: validazione client-side + conferma senza reload.
+  // TODO backend: quando la lista sarà collegata a uno storage reale, sostituisci
+  // il blocco "INVIO DATI REALE" qui sotto con una vera chiamata — ad es. fetch()
+  // verso un tuo endpoint, un Google Apps Script Web App collegato a un Google
+  // Sheet, o un servizio email transazionale.
+  // ============================================================================
+  const form = document.getElementById('reserve-form');
+  const confirmPanel = document.getElementById('confirm-panel');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    let valid = true;
+
+    const nameField = form.querySelector('[data-field="name"]');
+    const nameInput = document.getElementById('full-name');
+    const nameOk = nameInput.value.trim().length > 1;
+    nameField.classList.toggle('invalid', !nameOk);
+    if (!nameOk) valid = false;
+
+    const emailField = form.querySelector('[data-field="email"]');
+    const emailInput = document.getElementById('email');
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+    emailField.classList.toggle('invalid', !emailOk);
+    if (!emailOk) valid = false;
+
+    const genderField = form.querySelector('[data-field="gender"]');
+    const genderOk = !!form.querySelector('input[name="gender"]:checked');
+    genderField.classList.toggle('invalid', !genderOk);
+    if (!genderOk) valid = false;
+
+    if (!valid) return;
+
+    // ---- INVIO DATI REALE: agganciare qui ----
+    // const payload = {
+    //   fullName: nameInput.value.trim(),
+    //   email: emailInput.value.trim(),
+    //   gender: form.querySelector('input[name="gender"]:checked').value,
+    //   event: EVENT.name,
+    // };
+    // fetch('https://your-endpoint/reservations', {
+    //   method: 'POST',
+    //   headers: { 'Content-Type': 'application/json' },
+    //   body: JSON.stringify(payload),
+    // });
+    // -------------------------------------------
+
+    form.classList.add('hidden');
+    confirmPanel.classList.add('visible');
+    confirmPanel.focus?.();
+  });
+</script>
+</body>
+</html>
